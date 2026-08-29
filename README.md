@@ -7,4 +7,4 @@ A smart personal task and project manager coded with flutter
 - Architecture: MVVM
 - State Management: Riverpod
 - Local storage: Hive
-- github repository : [task flow](github.com)
+- github repository : [task flow](https://github.com/Fanilo-rgb/task_flow)
