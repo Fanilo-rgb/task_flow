@@ -13,7 +13,25 @@ class ProjectListScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Projets')),
       body: projects.isEmpty
-          ? const Center(child: Text('Aucun projet. Ajoutes-en un !'))
+          ? Center(
+              child: Padding(
+                padding: const EdgeInsets.all(32),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(Icons.folder_off_outlined,
+                        size: 48, color: Colors.grey.withOpacity(0.6)),
+                    const SizedBox(height: 12),
+                    const Text('Aucun projet pour le moment.'),
+                    const SizedBox(height: 4),
+                    Text(
+                      "Appuie sur + pour créer ton premier projet.",
+                      style: TextStyle(color: Colors.grey.withOpacity(0.8)),
+                    ),
+                  ],
+                ),
+              ),
+            )
           : ListView.builder(
               itemCount: projects.length,
               itemBuilder: (context, index) {

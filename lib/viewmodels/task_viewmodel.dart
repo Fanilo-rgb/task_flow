@@ -56,16 +56,12 @@ class TaskViewModel extends Notifier<List<Task>> {
     ref.read(notificationServiceProvider).cancelForTask(taskId);
   }
 
-  /// Programme/annule la notification d'échéance dans le ViewModel (et pas
-  /// dans la View) pour respecter MVVM : la View ne doit rien savoir des
-  /// notifications, elle appelle juste addTask/updateTask normalement.
   void _syncNotification(Task task) {
     final notifier = ref.read(notificationServiceProvider);
     if (task.dueDate == null || task.status == TaskStatus.done) {
       notifier.cancelForTask(task.id);
       return;
     }
-    // On annule puis reprogramme : évite les doublons si l'échéance a changé.
     notifier.cancelForTask(task.id);
     notifier.scheduleForTask(
       taskId: task.id,

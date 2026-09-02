@@ -148,8 +148,6 @@ class TaskListScreen extends ConsumerWidget {
   }
 }
 
-/// Bandeau récapitulatif des filtres actifs, avec un bouton pour tout
-/// réinitialiser d'un coup.
 class _ActiveFiltersBar extends ConsumerWidget {
   const _ActiveFiltersBar();
 
@@ -263,31 +261,19 @@ class _StatusChip extends StatelessWidget {
   final TaskStatus status;
   const _StatusChip({required this.status});
 
-  Color get _color {
-    switch (status) {
-      case TaskStatus.todo:
-        return Colors.grey;
-      case TaskStatus.inProgress:
-        return Colors.blue;
-      case TaskStatus.done:
-        return Colors.green;
-      case TaskStatus.late:
-        return Colors.red;
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
+    final color = status.color;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
       decoration: BoxDecoration(
-        color: _color.withOpacity(0.15),
+        color: color.withOpacity(0.15),
         borderRadius: BorderRadius.circular(6),
       ),
       child: Text(
         status.label,
         style: TextStyle(
-            color: _color, fontSize: 11, fontWeight: FontWeight.w600),
+            color: color, fontSize: 11, fontWeight: FontWeight.w600),
       ),
     );
   }
@@ -297,25 +283,12 @@ class _PriorityDot extends StatelessWidget {
   final TaskPriority priority;
   const _PriorityDot({required this.priority});
 
-  Color get _color {
-    switch (priority) {
-      case TaskPriority.faible:
-        return Colors.green;
-      case TaskPriority.moyenne:
-        return Colors.orange;
-      case TaskPriority.haute:
-        return Colors.deepOrange;
-      case TaskPriority.urgente:
-        return Colors.red;
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     return Container(
       width: 12,
       height: 12,
-      decoration: BoxDecoration(color: _color, shape: BoxShape.circle),
+      decoration: BoxDecoration(color: priority.color, shape: BoxShape.circle),
     );
   }
 }

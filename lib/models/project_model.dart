@@ -1,5 +1,7 @@
 import 'package:hive/hive.dart';
 
+/// typeId = 0. On écrit l'adapter Hive à la main (pas besoin de build_runner,
+/// ça évite un point de friction en période de rush).
 class Project extends HiveObject {
   String id;
   String title;

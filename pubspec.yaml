@@ -38,6 +38,7 @@ dependencies:
   table_calendar: ^3.1.2               # Vue calendrier
   flutter_local_notifications: ^18.0.1 # Rappels d'échéance
   timezone: ^0.9.4
+  flutter_secure_storage: ^9.2.2 
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.

@@ -83,25 +83,12 @@ class _PriorityDot extends StatelessWidget {
   final TaskPriority priority;
   const _PriorityDot({required this.priority});
 
-  Color get _color {
-    switch (priority) {
-      case TaskPriority.faible:
-        return Colors.green;
-      case TaskPriority.moyenne:
-        return Colors.orange;
-      case TaskPriority.haute:
-        return Colors.deepOrange;
-      case TaskPriority.urgente:
-        return Colors.red;
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     return Container(
       width: 12,
       height: 12,
-      decoration: BoxDecoration(color: _color, shape: BoxShape.circle),
+      decoration: BoxDecoration(color: priority.color, shape: BoxShape.circle),
     );
   }
 }

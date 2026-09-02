@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+
 enum TaskStatus { todo, inProgress, done, late }
 
 extension TaskStatusX on TaskStatus {
@@ -11,6 +13,20 @@ extension TaskStatusX on TaskStatus {
         return 'Terminée';
       case TaskStatus.late:
         return 'En retard';
+    }
+  }
+
+  // Couleur associée au statut
+  Color get color {
+    switch (this) {
+      case TaskStatus.todo:
+        return Colors.grey;
+      case TaskStatus.inProgress:
+        return Colors.blue;
+      case TaskStatus.done:
+        return Colors.green;
+      case TaskStatus.late:
+        return Colors.red;
     }
   }
 
@@ -37,6 +53,20 @@ extension TaskPriorityX on TaskPriority {
         return 'Haute';
       case TaskPriority.urgente:
         return 'Urgente';
+    }
+  }
+
+  // Couleur de propriété
+  Color get color {
+    switch (this) {
+      case TaskPriority.faible:
+        return Colors.green;
+      case TaskPriority.moyenne:
+        return Colors.orange;
+      case TaskPriority.haute:
+        return Colors.deepOrange;
+      case TaskPriority.urgente:
+        return Colors.red;
     }
   }
 
