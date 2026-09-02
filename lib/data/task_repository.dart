@@ -1,6 +1,6 @@
 import 'package:hive/hive.dart';
-import 'package:task_flow/models/task_model.dart';
 import '../core/enums.dart';
+import '../models/task_model.dart';
 
 class TaskRepository {
   final Box<Task> box;

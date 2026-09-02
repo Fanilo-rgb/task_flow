@@ -37,6 +37,9 @@ class Task extends HiveObject {
         dueDate!.day == now.day;
   }
 
+  TaskStatus get effectiveStatus =>
+      isOverdue ? TaskStatus.late : status;
+
   Task copyWith({
     String? title,
     String? description,

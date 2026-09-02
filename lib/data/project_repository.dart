@@ -1,5 +1,5 @@
 import 'package:hive/hive.dart';
-import 'package:task_flow/models/project_model.dart';
+import '../models/project_model.dart';
 
 class ProjectRepository {
   final Box<Project> box;

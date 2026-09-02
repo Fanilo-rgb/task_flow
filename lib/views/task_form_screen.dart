@@ -62,9 +62,14 @@ class _TaskFormScreenState extends ConsumerState<TaskFormScreen> {
           const SizedBox(height: 12),
           if (isEditing)
             DropdownButtonFormField<TaskStatus>(
-              initialValue: _status,
+              // "En retard" n'apparaît pas ici : c'est calculé automatiquement
+              // (Task.effectiveStatus) à partir de la date d'échéance, jamais
+              // choisi manuellement par l'utilisateur.
+              initialValue:
+                  _status == TaskStatus.late ? TaskStatus.todo : _status,
               decoration: const InputDecoration(labelText: 'Statut'),
               items: TaskStatus.values
+                  .where((s) => s != TaskStatus.late)
                   .map((s) => DropdownMenuItem(value: s, child: Text(s.label)))
                   .toList(),
               onChanged: (v) => setState(() => _status = v!),
@@ -74,16 +79,51 @@ class _TaskFormScreenState extends ConsumerState<TaskFormScreen> {
             contentPadding: EdgeInsets.zero,
             title: Text(_dueDate == null
                 ? "Pas d'échéance"
-                : "Échéance : ${_dueDate!.day}/${_dueDate!.month}/${_dueDate!.year}"),
-            trailing: const Icon(Icons.calendar_today),
+                : "Échéance : ${_fmtDueDate(_dueDate!)}"),
+            subtitle: _dueDate != null
+                ? const Text('Appuie pour changer la date/l\'heure')
+                : null,
+            trailing: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (_dueDate != null)
+                  IconButton(
+                    icon: const Icon(Icons.clear),
+                    tooltip: "Retirer l'échéance",
+                    onPressed: () => setState(() => _dueDate = null),
+                  ),
+                const Icon(Icons.calendar_today),
+              ],
+            ),
             onTap: () async {
-              final picked = await showDatePicker(
+              final pickedDate = await showDatePicker(
                 context: context,
                 initialDate: _dueDate ?? DateTime.now(),
                 firstDate: DateTime.now().subtract(const Duration(days: 365)),
                 lastDate: DateTime.now().add(const Duration(days: 365 * 2)),
               );
-              if (picked != null) setState(() => _dueDate = picked);
+              if (pickedDate == null || !mounted) return;
+
+              // On demande aussi l'heure : une échéance à "00:00" déclencherait
+              // une notification quasi tout de suite considérée "passée" si
+              // choisie pour aujourd'hui. L'heure rend l'échéance (et donc le
+              // rappel) réellement exploitable.
+              final pickedTime = await showTimePicker(
+                context: context,
+                initialTime: _dueDate != null
+                    ? TimeOfDay.fromDateTime(_dueDate!)
+                    : const TimeOfDay(hour: 9, minute: 0),
+              );
+
+              setState(() {
+                _dueDate = DateTime(
+                  pickedDate.year,
+                  pickedDate.month,
+                  pickedDate.day,
+                  pickedTime?.hour ?? 9,
+                  pickedTime?.minute ?? 0,
+                );
+              });
             },
           ),
           const SizedBox(height: 24),
@@ -119,5 +159,11 @@ class _TaskFormScreenState extends ConsumerState<TaskFormScreen> {
       vm.updateTask(updated);
     }
     Navigator.pop(context);
+  }
+
+  String _fmtDueDate(DateTime d) {
+    final hh = d.hour.toString().padLeft(2, '0');
+    final mm = d.minute.toString().padLeft(2, '0');
+    return '${d.day}/${d.month}/${d.year} à $hh:$mm';
   }
 }

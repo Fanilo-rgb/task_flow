@@ -1,4 +1,3 @@
-
 enum TaskStatus { todo, inProgress, done, late }
 
 extension TaskStatusX on TaskStatus {

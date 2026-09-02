@@ -35,6 +35,9 @@ dependencies:
   hive_flutter: ^1.1.0
   uuid: ^4.5.1
   intl: ^0.19.0
+  table_calendar: ^3.1.2               # Vue calendrier
+  flutter_local_notifications: ^18.0.1 # Rappels d'échéance
+  timezone: ^0.9.4
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
