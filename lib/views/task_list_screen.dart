@@ -157,7 +157,7 @@ class _ActiveFiltersBar extends ConsumerWidget {
     final priority = ref.watch(taskPriorityFilterProvider);
     return Container(
       width: double.infinity,
-      color: Theme.of(context).colorScheme.primaryContainer.withOpacity(0.4),
+      color: Theme.of(context).colorScheme.primaryContainer.withValues(alpha: 0.4),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       child: Row(
         children: [
@@ -186,9 +186,6 @@ class _ActiveFiltersBar extends ConsumerWidget {
   }
 }
 
-/// Feuille de filtres : choix du statut et de la priorité.
-/// Contient uniquement de l'UI ; l'état vit dans les providers Riverpod
-/// (taskStatusFilterProvider / taskPriorityFilterProvider), pas ici.
 class _FilterSheet extends ConsumerWidget {
   const _FilterSheet();
 
@@ -267,7 +264,7 @@ class _StatusChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.15),
+        color: color.withValues(alpha: 0.15),
         borderRadius: BorderRadius.circular(6),
       ),
       child: Text(
